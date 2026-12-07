@@ -1,4 +1,4 @@
-COMOTTI 1969 — Prototipo 1.2
+COMOTTI 1969 — Prototipo 1.5
 
 Aprire index.html con un browser.
 - Al tavolo: selezione delle pietanze per ogni commensale.
