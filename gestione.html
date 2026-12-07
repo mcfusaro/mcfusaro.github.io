@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>COMOTTI 1969 — Gestione menu</title>
+<style>
+:root{--ink:#282b26;--muted:#6d746b;--paper:#f8f7f2;--panel:#fff;--line:#e4e2d9;--green:#536b50;--pale:#eaf0e7;--red:#8b3434}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:15px/1.45 system-ui,-apple-system,Segoe UI,sans-serif}
+header{background:#f1efe6;border-bottom:1px solid var(--line);padding:19px 16px;text-align:center}
+.brand{font:26px Georgia,serif;letter-spacing:.08em;margin:0}.sub{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin-top:3px}
+nav{display:flex;justify-content:center;gap:8px;flex-wrap:wrap;padding:12px;background:#fff;border-bottom:1px solid var(--line)}
+a{color:var(--green);font-weight:650;text-decoration:none}
+main{max-width:850px;margin:22px auto;padding:0 15px 50px}
+h1,h2,h3,p{margin-top:0}h2{font: bold 21px Georgia,serif;margin-bottom:8px}h3{font-size:16px;margin-bottom:10px}
+.lead{color:var(--muted);text-align:center;margin:0 0 18px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:17px;margin:14px 0;box-shadow:0 2px 8px #25292308}
+.row{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.between{justify-content:space-between}
+.small{font-size:12px;color:var(--muted)}.field{display:grid;gap:5px;margin:10px 0;flex:1;min-width:170px}
+input,select{font:inherit;padding:10px 11px;border:1px solid var(--line);border-radius:9px;background:#fff;width:100%;min-width:0}
+button{font:inherit;font-weight:650;border:0;border-radius:9px;padding:10px 13px;cursor:pointer}
+.primary{background:var(--green);color:white}.secondary{background:#eeede7;color:var(--ink)}.outline{background:white;border:1px solid var(--line);color:var(--ink)}.remove{background:#f8eeee;color:var(--red);padding:7px 9px;font-size:12px}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:15px 0}.tab{background:#eeede7;color:var(--ink)}.tab.active{background:var(--green);color:white}
+.category{border-top:1px solid var(--line);padding-top:13px;margin-top:13px}.category:first-child{border-top:0;margin-top:0;padding-top:0}
+.dishrow{display:grid;grid-template-columns:minmax(0,1fr) 110px auto;gap:9px;align-items:center;padding:8px 0;border-bottom:1px solid #f0efe9}
+.dishrow:last-child{border-bottom:0}.price{font-variant-numeric:tabular-nums;text-align:right}
+.archive-item{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:9px 0;border-bottom:1px solid #f0efe9}
+.archive-item:last-child{border:0}.archive-item .name{flex:1;min-width:0}
+.menu-empty{color:var(--muted);padding:12px;background:#f8f7f2;border-radius:9px}
+.notice{background:var(--pale);border-radius:9px;padding:11px 12px;font-size:13px;margin:10px 0}
+.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:15px}.actions button{flex:1}
+#menuPreview{background:#fff;border:1px solid var(--line);border-radius:12px;padding:24px;max-width:620px;margin:16px auto}
+#menuPreview .oval{display:inline-block;border:2px solid #59634f;border-radius:50%;padding:8px 18px;font: bold 19px Georgia,serif;letter-spacing:.07em}
+.previewhead{text-align:center;margin-bottom:20px}.previewhead .sub{margin-top:8px}
+.previewcat{margin:17px 0}.previewcat h3{font: bold 17px Georgia,serif;border-bottom:1px solid var(--line);padding-bottom:6px}
+.previewdish{display:flex;justify-content:space-between;gap:15px;padding:5px 0}.previewdish span:last-child{white-space:nowrap}
+footer{text-align:center;color:var(--muted);font-size:12px;padding:20px}
+[hidden]{display:none!important}
+@media(max-width:520px){.dishrow{grid-template-columns:minmax(0,1fr) 92px}.dishrow button{grid-column:2;justify-self:end}.card{padding:14px}}
+@media print{
+ body{background:white;font:12pt/1.4 Georgia,serif}header,nav,main>.lead,.tabs,#editor,#archive,#help,.no-print,footer{display:none!important}
+ main{max-width:none;margin:0;padding:0}#printArea{display:block!important}.card{border:0;box-shadow:none;padding:0;margin:0}
+ #menuPreview{display:block!important;border:0;margin:0 auto;padding:12mm 15mm;max-width:170mm}
+ #menuPreview .oval{border-color:#333;color:#222} .previewcat h3{border-color:#999}
+}
+</style></head>
+<body>
+<header><h1 class="brand">COMOTTI 1969</h1><div class="sub">Area gestore · Gestione menu</div></header>
+<nav><a href="index.html">← Area cliente</a><span class="small">Prototipo dimostrativo</span></nav>
+<main>
+<p class="lead">Prepara il menu del giorno scegliendo i piatti dall'archivio.</p>
+<section class="card" id="editor">
+<div class="row between"><div><h2>Menu del giorno</h2><div class="small">Seleziona i piatti e verifica il prezzo per questa giornata.</div></div><div class="field" style="max-width:190px;margin:0"><label for="menuDate" class="small">Data del menu</label><input id="menuDate" type="date" value="2026-12-07"></div></div>
+<div class="tabs" id="categoryTabs"><button class="tab active" data-cat="Primi">Primi</button><button class="tab" data-cat="Secondi">Secondi</button><button class="tab" data-cat="Contorni">Contorni</button></div>
+<div id="dishChoices"></div>
+<div class="notice">Il prezzo proposto viene dallo storico. Puoi cambiarlo per il menu di oggi: il prezzo salvato nell'archivio non verrà modificato.</div>
+<div class="actions"><button class="secondary" id="showArchive">Gestisci archivio piatti</button><button class="primary" id="refreshPreview">Aggiorna anteprima</button></div>
+</section>
+<section class="card" id="archive" hidden>
+<div class="row between"><div><h2>Archivio dei piatti</h2><div class="small">Aggiungi un piatto nuovo o modifica il prezzo di riferimento.</div></div><button class="outline" id="closeArchive">Chiudi</button></div>
+<div class="row">
+<div class="field"><label for="newName">Nome del piatto</label><input id="newName" placeholder="Es. Lasagne alla bolognese"></div>
+<div class="field" style="max-width:160px"><label for="newCategory">Categoria</label><select id="newCategory"><option>Primi</option><option>Secondi</option><option>Contorni</option></select></div>
+<div class="field" style="max-width:130px"><label for="newPrice">Prezzo (€)</label><input id="newPrice" type="number" min="0" step=".50" placeholder="10,00"></div>
+</div>
+<button class="primary" id="addDish">Aggiungi allo storico</button>
+<div id="archiveList" style="margin-top:15px"></div>
+</section>
+<section class="card" id="printArea">
+<div class="row between no-print"><div><h2>Anteprima menu</h2><div class="small">Questa è la versione che verrà stampata o salvata in PDF.</div></div><button class="primary" id="printPdf">Stampa / Salva PDF</button></div>
+<div id="menuPreview"><div class="previewhead"><div class="oval">COMOTTI 1969</div><div class="sub">Menu del giorno</div><p id="previewDate" style="margin:10px 0 0"></p></div><div id="previewItems"></div></div>
+</section>
+<section class="card" id="help"><h2>Nota sul prototipo</h2><p class="small">I dati vengono salvati soltanto nel browser e sul dispositivo in uso. Non sono ancora condivisi con il sito pubblico né con altri dispositivi. La pubblicazione online automatica sarà realizzata in una fase successiva.</p></section>
+</main><footer>COMOTTI 1969 · Prototipo area gestore</footer>
+<script>
+const initial=[
+["Primi","Risotto al taleggio",10.50],["Primi","Cannelloni ricotta e spinaci",10],["Primi","Zuppa d’orzo, legumi, zucca e cavolo nero",9],
+["Secondi","Cotechino con le lenticchie",14],["Secondi","Torretta di melanzane viola",9.50],["Secondi","Polpettone di carne con il sughetto",10.50],["Secondi","Coniglio al limone e olive taggiasche",14],["Secondi","Tacchino leggero cotto a bassa temperatura",11.50],
+["Contorni","Patate al forno",4.50],["Contorni","Finocchi gratinati",5.50],["Contorni","Lenticchie in umido",5.50]
+];
+const euro=n=>Number(n).toLocaleString('it-IT',{minimumFractionDigits:2,maximumFractionDigits:2})+" €";
+let archive;
+try{archive=JSON.parse(localStorage.getItem('comottiArchive'))||null}catch(e){archive=null}
+if(!Array.isArray(archive))archive=initial.map((x,i)=>({id:i+1,category:x[0],name:x[1],price:x[2]}));
+let menu={};
+try{menu=JSON.parse(localStorage.getItem('comottiMenu'))||{}}catch(e){menu={}}
+let activeCat='Primi';
+const $=id=>document.getElementById(id);
+function persist(){localStorage.setItem('comottiArchive',JSON.stringify(archive));localStorage.setItem('comottiMenu',JSON.stringify(menu))}
+function selected(){return Object.values(menu).flat()}
+function renderChoices(){
+ $('categoryTabs').querySelectorAll('button').forEach(b=>b.classList.toggle('active',b.dataset.cat===activeCat));
+ const items=archive.filter(d=>d.category===activeCat);
+ $('dishChoices').innerHTML=items.length?items.map(d=>{
+ const chosen=menu[activeCat]?.find(x=>x.id===d.id);
+ return `<div class="dishrow"><label><input type="checkbox" data-id="${d.id}" ${chosen?'checked':''} style="width:auto;margin-right:8px"> ${esc(d.name)}</label><input aria-label="Prezzo menu ${esc(d.name)}" data-price="${d.id}" type="number" min="0" step=".50" value="${chosen?chosen.price:d.price}" ${chosen?'':'disabled'}><button class="remove" data-remove="${d.id}">Rimuovi</button></div>`;
+ }).join(''):'<div class="menu-empty">Nessun piatto in questa categoria. Puoi aggiungerne uno allo storico.</div>';
+ $('dishChoices').querySelectorAll('input[type=checkbox]').forEach(cb=>cb.addEventListener('change',()=>{
+ const d=archive.find(x=>x.id===Number(cb.dataset.id));menu[activeCat]??=[];
+ if(cb.checked){const price=Number($('dishChoices').querySelector(`[data-price="${d.id}"]`).value);menu[activeCat].push({id:d.id,name:d.name,price:Number.isFinite(price)?price:d.price})}
+ else menu[activeCat]=menu[activeCat].filter(x=>x.id!==d.id);
+ const p=$('dishChoices').querySelector(`[data-price="${d.id}"]`);p.disabled=!cb.checked;persist();renderPreview();
+ }));
+ $('dishChoices').querySelectorAll('[data-price]').forEach(inp=>inp.addEventListener('change',()=>{
+ const id=Number(inp.dataset.price),item=menu[activeCat]?.find(x=>x.id===id);if(item){item.price=Math.max(0,Number(inp.value)||0);persist();renderPreview()}
+ }));
+ $('dishChoices').querySelectorAll('[data-remove]').forEach(btn=>btn.addEventListener('click',()=>{
+ const id=Number(btn.dataset.remove);if(!confirm('Rimuovere questo piatto dallo storico?'))return;
+ archive=archive.filter(x=>x.id!==id);Object.keys(menu).forEach(k=>menu[k]=menu[k].filter(x=>x.id!==id));persist();renderChoices();renderArchive();renderPreview();
+ }));
+}
+function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function renderArchive(){
+ $('archiveList').innerHTML=['Primi','Secondi','Contorni'].map(cat=>`<div class="category"><h3>${cat}</h3>${archive.filter(d=>d.category===cat).map(d=>`<div class="archive-item"><span class="name">${esc(d.name)}</span><span class="price">${euro(d.price)}</span></div>`).join('')||'<div class="small">Nessun piatto archiviato.</div>'}</div>`).join('');
+}
+function renderPreview(){
+ const date=$('menuDate').value;const dt=date?new Date(date+'T12:00:00'):null;
+ $('previewDate').textContent=dt?dt.toLocaleDateString('it-IT',{day:'numeric',month:'long',year:'numeric'}):'';
+ $('previewItems').innerHTML=['Primi','Secondi','Contorni'].map(cat=>{
+ const list=menu[cat]||[];return list.length?`<section class="previewcat"><h3>${cat} piatti</h3>${list.map(d=>`<div class="previewdish"><span>${esc(d.name)}</span><span>${euro(d.price)}</span></div>`).join('')}</section>`:'';
+ }).join('')||'<p class="small" style="text-align:center">Seleziona i piatti per comporre il menu.</p>';
+}
+$('categoryTabs').addEventListener('click',e=>{const b=e.target.closest('button[data-cat]');if(!b)return;activeCat=b.dataset.cat;renderChoices()});
+$('showArchive').onclick=()=>{$('archive').hidden=false;renderArchive();$('archive').scrollIntoView({behavior:'smooth'})};
+$('closeArchive').onclick=()=>$('archive').hidden=true;
+$('addDish').onclick=()=>{
+ const name=$('newName').value.trim(),cat=$('newCategory').value,price=Number($('newPrice').value);
+ if(!name||$('newPrice').value===''||!Number.isFinite(price)||price<0){alert('Inserisci nome e prezzo validi.');return}
+ if(archive.some(d=>d.name.toLocaleLowerCase()===name.toLocaleLowerCase())){alert('Questo piatto è già presente nello storico.');return}
+ const id=Math.max(0,...archive.map(d=>d.id))+1;archive.push({id,category:cat,name,price});persist();$('newName').value='';$('newPrice').value='';activeCat=cat;renderChoices();renderArchive();alert('Piatto aggiunto allo storico.');
+};
+$('refreshPreview').onclick=()=>{renderPreview();$('printArea').scrollIntoView({behavior:'smooth'})};
+$('printPdf').onclick=()=>window.print();
+$('menuDate').addEventListener('change',renderPreview);
+renderChoices();renderArchive();renderPreview();
+</script></body></html>
