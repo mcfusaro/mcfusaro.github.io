@@ -92,7 +92,7 @@ function renderChoices(){
  const items=archive.filter(d=>d.category===activeCat);
  $('dishChoices').innerHTML=items.length?items.map(d=>{
  const chosen=menu[activeCat]?.find(x=>x.id===d.id);
- return `<div class="dishrow"><label><input type="checkbox" data-id="${d.id}" ${chosen?'checked':''} style="width:auto;margin-right:8px"> ${esc(d.name)}</label><input aria-label="Prezzo menu ${esc(d.name)}" data-price="${d.id}" type="number" min="0" step=".50" value="${chosen?chosen.price:d.price}" ${chosen?'':'disabled'}><button class="remove" data-remove="${d.id}">Rimuovi</button></div>`;
+ return `<div class="dishrow"><label><input type="checkbox" data-id="${d.id}" ${chosen?'checked':''} style="width:auto;margin-right:8px"> ${esc(d.name)}</label><input aria-label="Prezzo menu ${esc(d.name)}" data-price="${d.id}" type="number" min="0" step=".50" value="${chosen?chosen.price:d.price}" ${chosen?'':'disabled'}><span></span></div>`;
  }).join(''):'<div class="menu-empty">Nessun piatto in questa categoria. Puoi aggiungerne uno allo storico.</div>';
  $('dishChoices').querySelectorAll('input[type=checkbox]').forEach(cb=>cb.addEventListener('change',()=>{
  const d=archive.find(x=>x.id===Number(cb.dataset.id));menu[activeCat]??=[];
@@ -103,14 +103,22 @@ function renderChoices(){
  $('dishChoices').querySelectorAll('[data-price]').forEach(inp=>inp.addEventListener('change',()=>{
  const id=Number(inp.dataset.price),item=menu[activeCat]?.find(x=>x.id===id);if(item){item.price=Math.max(0,Number(inp.value)||0);persist();renderPreview()}
  }));
- $('dishChoices').querySelectorAll('[data-remove]').forEach(btn=>btn.addEventListener('click',()=>{
- const id=Number(btn.dataset.remove);if(!confirm('Rimuovere questo piatto dallo storico?'))return;
- archive=archive.filter(x=>x.id!==id);Object.keys(menu).forEach(k=>menu[k]=menu[k].filter(x=>x.id!==id));persist();renderChoices();renderArchive();renderPreview();
- }));
 }
 function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
 function renderArchive(){
- $('archiveList').innerHTML=['Primi','Secondi','Contorni'].map(cat=>`<div class="category"><h3>${cat}</h3>${archive.filter(d=>d.category===cat).map(d=>`<div class="archive-item"><span class="name">${esc(d.name)}</span><span class="price">${euro(d.price)}</span></div>`).join('')||'<div class="small">Nessun piatto archiviato.</div>'}</div>`).join('');
+ $('archiveList').innerHTML=['Primi','Secondi','Contorni'].map(cat=>`<div class="category"><h3>${cat}</h3>${archive.filter(d=>d.category===cat).map(d=>`<div class="archive-item"><span class="name">${esc(d.name)}</span><span class="price">${euro(d.price)}</span><button class="outline" style="padding:7px 9px;font-size:12px" data-edit="${d.id}">Modifica</button><button class="remove" data-delete="${d.id}">Elimina</button></div>`).join('')||'<div class="small">Nessun piatto archiviato.</div>'}</div>`).join('');
+ $('archiveList').querySelectorAll('[data-edit]').forEach(btn=>btn.addEventListener('click',()=>{
+  const id=Number(btn.dataset.edit),dish=archive.find(x=>x.id===id);if(!dish)return;
+  const name=prompt('Modifica il nome del piatto:',dish.name);if(name===null)return;
+  const clean=name.trim();if(!clean){alert('Il nome non può essere vuoto.');return}
+  if(archive.some(x=>x.id!==id&&x.name.toLocaleLowerCase()===clean.toLocaleLowerCase())){alert('Esiste già un piatto con questo nome.');return}
+  dish.name=clean;Object.keys(menu).forEach(k=>menu[k].forEach(x=>{if(x.id===id)x.name=clean}));persist();renderArchive();renderChoices();renderPreview();
+ }));
+ $('archiveList').querySelectorAll('[data-delete]').forEach(btn=>btn.addEventListener('click',()=>{
+  const id=Number(btn.dataset.delete),dish=archive.find(x=>x.id===id);if(!dish)return;
+  if(!confirm('Eliminare "'+dish.name+'" dallo storico? Verrà tolto anche dal menu in preparazione.'))return;
+  archive=archive.filter(x=>x.id!==id);Object.keys(menu).forEach(k=>menu[k]=menu[k].filter(x=>x.id!==id));persist();renderArchive();renderChoices();renderPreview();
+ }));
 }
 function renderPreview(){
  const date=$('menuDate').value;const dt=date?new Date(date+'T12:00:00'):null;
@@ -126,7 +134,7 @@ $('addDish').onclick=()=>{
  const name=$('newName').value.trim(),cat=$('newCategory').value,price=Number($('newPrice').value);
  if(!name||$('newPrice').value===''||!Number.isFinite(price)||price<0){alert('Inserisci nome e prezzo validi.');return}
  if(archive.some(d=>d.name.toLocaleLowerCase()===name.toLocaleLowerCase())){alert('Questo piatto è già presente nello storico.');return}
- const id=Math.max(0,...archive.map(d=>d.id))+1;archive.push({id,category:cat,name,price});persist();$('newName').value='';$('newPrice').value='';activeCat=cat;renderChoices();renderArchive();alert('Piatto aggiunto allo storico.');
+ const id=Math.max(0,...archive.map(d=>d.id))+1;archive.push({id,category:cat,name,price});persist();$('newName').value='';$('newPrice').value='';activeCat=cat;renderChoices();renderArchive();
 };
 $('refreshPreview').onclick=()=>{renderPreview();$('printArea').scrollIntoView({behavior:'smooth'})};
 $('printPdf').onclick=()=>window.print();
