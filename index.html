@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>COMOTTI 1969 — Menu e prenotazioni</title>
+<style>
+:root{--ink:#252923;--muted:#697168;--paper:#fbfaf6;--panel:#fff;--line:#e4e2d9;--accent:#536b50;--accent2:#e9efe5}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.5 system-ui,-apple-system,Segoe UI,sans-serif}
+header{padding:28px 18px 22px;text-align:center;border-bottom:1px solid var(--line);background:#f4f2e9}.brand{font-family:Georgia,serif;font-size:30px;letter-spacing:.08em;margin:0}.sub{color:var(--muted);font-size:13px;letter-spacing:.12em;text-transform:uppercase;margin-top:3px}
+main{max-width:760px;margin:24px auto;padding:0 16px 48px}.intro{margin:0 0 20px;color:var(--muted);text-align:center}h2{font:bold 21px Georgia,serif;margin:0 0 14px}h3{font-size:16px;margin:0 0 10px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:18px;margin:14px 0;box-shadow:0 2px 8px #25292308}.date{font-weight:650;text-align:center;margin:0 0 16px}
+.menu-grid{display:grid;grid-template-columns:1fr;gap:12px}.category{border-top:1px solid var(--line);padding-top:12px}.category:first-child{border:0;padding-top:0}
+.dish{display:flex;align-items:flex-start;gap:14px;padding:10px 0;border-bottom:1px solid #f0efe9}.dish:last-child{border:0}.dish .dish-name{flex:1}.price{white-space:nowrap;color:var(--muted);font-variant-numeric:tabular-nums;min-width:76px;text-align:right}
+.small{font-size:13px;color:var(--muted)}.notice{background:var(--accent2);padding:12px 14px;border-radius:10px;font-size:14px;margin:12px 0}
+.field{display:grid;gap:5px;margin:12px 0}.field input,.field select,.field textarea{font:inherit;padding:11px 12px;border:1px solid var(--line);border-radius:9px;background:white;width:100%}
+.person{border:1px solid var(--line);border-radius:12px;padding:14px;margin:12px 0}.person-head{display:flex;align-items:center;gap:10px;margin-bottom:8px}.person-head input{font:inherit;font-weight:650;border:0;border-bottom:1px solid var(--line);padding:6px;min-width:0;flex:1}
+.person .menu-grid{gap:8px}.person .category{padding-top:8px}.person .dish{align-items:center}.person .dish input{width:18px;height:18px;accent-color:var(--accent);flex:none}
+.qty{width:72px!important;padding:7px!important;text-align:center}
+button{font:inherit;border:0;border-radius:10px;padding:11px 15px;cursor:pointer;font-weight:650}.primary{background:var(--accent);color:white}.secondary{background:#efeee8;color:var(--ink)}.danger{background:#f7eeee;color:#8b3434;padding:7px 10px;font-size:13px}
+.actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:14px}.actions button{flex:1}#preview{white-space:pre-wrap;background:#f7f6f0;border:1px dashed #c9c7bc;border-radius:10px;padding:14px;font:14px/1.5 ui-monospace,monospace;min-height:90px}
+footer{text-align:center;color:var(--muted);font-size:12px;padding:20px}
+@media(min-width:650px){.menu-grid{grid-template-columns:1fr}.menu-grid .category:last-child{grid-column:auto}}
+</style></head>
+<body>
+<header><h1 class="brand">COMOTTI 1969</h1><div class="sub">Gastronomia · Menu e prenotazioni</div></header>
+<main>
+<p class="intro">Consulta il menu e prepara la tua ordinazione in pochi passaggi.</p>
+<section class="card">
+<p class="date">Menu dimostrativo · 5 dicembre 2026</p>
+<div class="menu-grid" id="menu">
+<div class="category"><h3>Primi piatti</h3>
+<div class="dish"><span class="dish-name">Risotto al taleggio</span><span class="price">10,50 €</span></div>
+<div class="dish"><span class="dish-name">Cannelloni ricotta e spinaci</span><span class="price">10,00 €</span></div>
+<div class="dish"><span class="dish-name">Zuppa d’orzo, legumi, zucca e cavolo nero</span><span class="price">9,00 €</span></div></div>
+<div class="category"><h3>Secondi piatti</h3>
+<div class="dish"><span class="dish-name">Cotechino con le lenticchie</span><span class="price">14,00 €</span></div>
+<div class="dish"><span class="dish-name">Torretta di melanzane viola</span><span class="price">9,50 € cad.</span></div>
+<div class="dish"><span class="dish-name">Polpettone di carne con il sughetto</span><span class="price">10,50 €</span></div>
+<div class="dish"><span class="dish-name">Coniglio al limone e olive taggiasche</span><span class="price">14,00 €</span></div>
+<div class="dish"><span class="dish-name">Tacchino leggero cotto a bassa temperatura</span><span class="price">11,50 €</span></div></div>
+<div class="category"><h3>Contorni</h3>
+<div class="dish"><span class="dish-name">Patate al forno</span><span class="price">4,50 €</span></div>
+<div class="dish"><span class="dish-name">Finocchi gratinati</span><span class="price">5,50 €</span></div>
+<div class="dish"><span class="dish-name">Lenticchie in umido</span><span class="price">5,50 €</span></div></div></div>
+<p class="small">I prezzi esposti sono quelli del menu da asporto. Per la consumazione al tavolo vale la consuetudine del piatto unico.</p>
+</section>
+<section class="card">
+<h2>La tua ordinazione</h2>
+<div class="field"><label for="mode"><strong>Come desideri consumare?</strong></label>
+<select id="mode"><option value="Al tavolo">Al tavolo</option><option value="Da asporto">Da asporto</option></select></div>
+<div id="dineSection">
+<div class="notice">Al tavolo: il piatto unico costa indicativamente 20 € a persona, acqua e caffè compresi. Il prezzo può essere superiore in presenza di preparazioni particolari. Le porzioni vengono adattate alle pietanze scelte.</div>
+<div id="people"><div class="person" data-person="1"><div class="person-head"><input aria-label="Nome del commensale" placeholder="Il tuo nome" value=""><button type="button" class="danger remove">Rimuovi</button></div><div class="menu-grid"><div class="category"><h3>Primi</h3><div class="dish"><input type="checkbox" id="p1_0_0" data-category="0" value="Risotto al taleggio"><label class="dish-name" for="p1_0_0">Risotto al taleggio</label></div><div class="dish"><input type="checkbox" id="p1_0_1" data-category="0" value="Cannelloni ricotta e spinaci"><label class="dish-name" for="p1_0_1">Cannelloni ricotta e spinaci</label></div><div class="dish"><input type="checkbox" id="p1_0_2" data-category="0" value="Zuppa d’orzo, legumi, zucca e cavolo nero"><label class="dish-name" for="p1_0_2">Zuppa d’orzo, legumi, zucca e cavolo nero</label></div></div><div class="category"><h3>Secondi</h3><div class="dish"><input type="checkbox" id="p1_1_0" data-category="1" value="Cotechino con le lenticchie"><label class="dish-name" for="p1_1_0">Cotechino con le lenticchie</label></div><div class="dish"><input type="checkbox" id="p1_1_1" data-category="1" value="Torretta di melanzane viola"><label class="dish-name" for="p1_1_1">Torretta di melanzane viola</label></div><div class="dish"><input type="checkbox" id="p1_1_2" data-category="1" value="Polpettone di carne con il sughetto"><label class="dish-name" for="p1_1_2">Polpettone di carne con il sughetto</label></div><div class="dish"><input type="checkbox" id="p1_1_3" data-category="1" value="Coniglio al limone e olive taggiasche"><label class="dish-name" for="p1_1_3">Coniglio al limone e olive taggiasche</label></div><div class="dish"><input type="checkbox" id="p1_1_4" data-category="1" value="Tacchino leggero cotto a bassa temperatura"><label class="dish-name" for="p1_1_4">Tacchino leggero cotto a bassa temperatura</label></div></div><div class="category"><h3>Contorni</h3><div class="dish"><input type="checkbox" id="p1_2_0" data-category="2" value="Patate al forno"><label class="dish-name" for="p1_2_0">Patate al forno</label></div><div class="dish"><input type="checkbox" id="p1_2_1" data-category="2" value="Finocchi gratinati"><label class="dish-name" for="p1_2_1">Finocchi gratinati</label></div><div class="dish"><input type="checkbox" id="p1_2_2" data-category="2" value="Lenticchie in umido"><label class="dish-name" for="p1_2_2">Lenticchie in umido</label></div></div></div></div></div><button class="secondary" id="addPerson" type="button">＋ Aggiungi un commensale</button>
+</div>
+<div id="takeawaySection" hidden>
+<p class="small">Indica quante porzioni desideri per ogni pietanza. Non è necessario dividerle tra le persone.</p>
+<div id="quantities" class="menu-grid"><div class="category"><h3>Primi</h3><div class="dish"><label class="dish-name" for="q0_0">Risotto al taleggio</label><input class="qty" type="number" id="q0_0" min="0" max="99" value="0" aria-label="Quantità Risotto al taleggio"></div><div class="dish"><label class="dish-name" for="q0_1">Cannelloni ricotta e spinaci</label><input class="qty" type="number" id="q0_1" min="0" max="99" value="0" aria-label="Quantità Cannelloni ricotta e spinaci"></div><div class="dish"><label class="dish-name" for="q0_2">Zuppa d’orzo, legumi, zucca e cavolo nero</label><input class="qty" type="number" id="q0_2" min="0" max="99" value="0" aria-label="Quantità Zuppa d’orzo, legumi, zucca e cavolo nero"></div></div><div class="category"><h3>Secondi</h3><div class="dish"><label class="dish-name" for="q1_0">Cotechino con le lenticchie</label><input class="qty" type="number" id="q1_0" min="0" max="99" value="0" aria-label="Quantità Cotechino con le lenticchie"></div><div class="dish"><label class="dish-name" for="q1_1">Torretta di melanzane viola</label><input class="qty" type="number" id="q1_1" min="0" max="99" value="0" aria-label="Quantità Torretta di melanzane viola"></div><div class="dish"><label class="dish-name" for="q1_2">Polpettone di carne con il sughetto</label><input class="qty" type="number" id="q1_2" min="0" max="99" value="0" aria-label="Quantità Polpettone di carne con il sughetto"></div><div class="dish"><label class="dish-name" for="q1_3">Coniglio al limone e olive taggiasche</label><input class="qty" type="number" id="q1_3" min="0" max="99" value="0" aria-label="Quantità Coniglio al limone e olive taggiasche"></div><div class="dish"><label class="dish-name" for="q1_4">Tacchino leggero cotto a bassa temperatura</label><input class="qty" type="number" id="q1_4" min="0" max="99" value="0" aria-label="Quantità Tacchino leggero cotto a bassa temperatura"></div></div><div class="category"><h3>Contorni</h3><div class="dish"><label class="dish-name" for="q2_0">Patate al forno</label><input class="qty" type="number" id="q2_0" min="0" max="99" value="0" aria-label="Quantità Patate al forno"></div><div class="dish"><label class="dish-name" for="q2_1">Finocchi gratinati</label><input class="qty" type="number" id="q2_1" min="0" max="99" value="0" aria-label="Quantità Finocchi gratinati"></div><div class="dish"><label class="dish-name" for="q2_2">Lenticchie in umido</label><input class="qty" type="number" id="q2_2" min="0" max="99" value="0" aria-label="Quantità Lenticchie in umido"></div></div></div>
+</div>
+<div class="field"><label for="time"><strong><span id="timeLabel">Orario previsto</span></strong></label><input id="time" type="time" value="13:30"><span class="small">Puoi indicare un orario approssimativo.</span></div>
+<div class="field"><label for="notes"><strong>Eventuali note</strong></label><textarea id="notes" rows="2" placeholder="Facoltativo"></textarea></div>
+<div class="actions"><button class="primary" id="make" type="button">Prepara il messaggio</button></div>
+</section>
+<section class="card" id="resultCard" hidden><h2>Riepilogo da inviare</h2><p class="small">Controlla il testo: potrai copiarlo oppure aprire WhatsApp.</p><div id="preview"></div>
+<div class="actions"><button class="secondary" id="copy" type="button">Copia testo</button><button class="primary" id="whatsapp" type="button">Apri WhatsApp</button></div></section>
+</main><footer>Prototipo dimostrativo — menu e dati di esempio. Nessuna prenotazione viene registrata automaticamente.</footer>
+<script>
+const groups=[
+{name:"Primi",items:["Risotto al taleggio","Cannelloni ricotta e spinaci","Zuppa d’orzo, legumi, zucca e cavolo nero"]},
+{name:"Secondi",items:["Cotechino con le lenticchie","Torretta di melanzane viola","Polpettone di carne con il sughetto","Coniglio al limone e olive taggiasche","Tacchino leggero cotto a bassa temperatura"]},
+{name:"Contorni",items:["Patate al forno","Finocchi gratinati","Lenticchie in umido"]}
+];
+const people=document.getElementById('people');let count=1;
+function addPerson(name=""){
+ count++;const id=count,box=document.createElement('div');box.className='person';
+ let inner=`<div class="person-head"><input aria-label="Nome del commensale" placeholder="${id===1?'Il tuo nome':'Nome del commensale'}" value="${name}"><button type="button" class="danger remove">Rimuovi</button></div><div class="menu-grid">`;
+ groups.forEach((g,gi)=>{inner+=`<div class="category"><h3>${g.name}</h3>`;g.items.forEach((item,ii)=>{const key=`p${id}_${gi}_${ii}`;inner+=`<div class="dish"><input type="checkbox" id="${key}" data-category="${gi}" value="${item}"><label class="dish-name" for="${key}">${item}</label></div>`});inner+='</div>'});
+ inner+='</div>';box.innerHTML=inner;people.appendChild(box);
+ box.querySelector('.remove').addEventListener('click',()=>{if(people.children.length>1)box.remove();else alert('La prenotazione deve avere almeno una persona.')});
+}
+people.querySelector('.remove').addEventListener('click',()=>{if(people.children.length>1)people.children[0].remove();else alert('La prenotazione deve avere almeno una persona.')});
+document.getElementById('addPerson').addEventListener('click',()=>{if(people.children.length>=6){alert('Per questo prototipo sono previsti al massimo 6 commensali.');return}addPerson()});
+const quantities=document.getElementById('quantities');
+document.getElementById('mode').addEventListener('change',e=>{
+ const dine=e.target.value==='Al tavolo';
+ document.getElementById('dineSection').hidden=!dine;document.getElementById('takeawaySection').hidden=dine;
+ document.getElementById('timeLabel').textContent=dine?'Orario previsto':'Orario di ritiro';
+ document.getElementById('resultCard').hidden=true;
+});
+people.addEventListener('change',e=>{
+ const input=e.target;if(!input.matches('input[type="checkbox"][data-category]')||!input.checked||document.getElementById('mode').value!=='Al tavolo')return;
+ const person=input.closest('.person');person.querySelectorAll(`input[data-category="${input.dataset.category}"]`).forEach(other=>{if(other!==input)other.checked=false});
+});
+function build(){
+ const mode=document.getElementById('mode').value,time=document.getElementById('time').value||'da concordare',lines=["Buongiorno oste, oggi:",""];
+ if(mode==='Al tavolo'){
+  [...people.children].forEach((p,i)=>{const name=p.querySelector('.person-head input').value.trim();
+   const chosen=[...p.querySelectorAll('input[type=checkbox]:checked')].map(x=>x.value);
+   if(people.children.length>1) lines.push(i===0&&!name?'Per me:':(name?`Per ${name}:`:`Per persona ${i+1}:`));
+   if(!chosen.length)lines.push("- (nessuna pietanza selezionata)");else chosen.forEach(x=>lines.push("- "+x));lines.push("")});
+  lines.push(`Per le ${time} circa`);
+ }else{
+  let any=false;groups.forEach((g,gi)=>{g.items.forEach((item,ii)=>{const qty=Number(document.getElementById(`q${gi}_${ii}`).value)||0;if(qty>0){lines.push(`${qty} × ${item}`);any=true}})});
+  if(!any)return null;lines.push("",`Ritiro previsto per le ${time}`);
+ }
+ const note=document.getElementById('notes').value.trim();if(note)lines.push("","Note: "+note);lines.push("A dopo");return lines.join("\n");
+}
+document.getElementById('make').addEventListener('click',()=>{
+ const message=build();if(!message){alert('Seleziona almeno una pietanza o indica almeno una quantità.');return}
+ document.getElementById('preview').textContent=message;document.getElementById('resultCard').hidden=false;document.getElementById('resultCard').scrollIntoView({behavior:'smooth'});
+});
+document.getElementById('copy').addEventListener('click',async()=>{try{await navigator.clipboard.writeText(document.getElementById('preview').textContent);alert('Messaggio copiato.')}catch(e){alert('Non è stato possibile copiare automaticamente: seleziona e copia il testo.')}});
+document.getElementById('whatsapp').addEventListener('click',()=>{const phone='393397914159',text=encodeURIComponent(document.getElementById('preview').textContent);window.open(`https://wa.me/${phone}?text=${text}`,'_blank','noopener')});
+</script></body></html>
